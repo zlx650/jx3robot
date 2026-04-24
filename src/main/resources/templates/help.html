@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JJC组队系统命令菜单</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --ink: #1f2a44;
+            --muted: #6c7892;
+            --line: #dde4f2;
+            --brand: #1677ff;
+            --brand2: #13c2c2;
+            --warn: #fa8c16;
+            --good: #52c41a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background: radial-gradient(circle at 10% 10%, #e9f2ff, var(--bg));
+            color: var(--ink);
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            gap: 16px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--brand), #4f8dff);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 24px rgba(22, 119, 255, 0.25);
+        }
+
+        .hero h1 {
+            margin: 0 0 8px 0;
+            font-size: 30px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            margin: 0;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+
+        .hero-stat {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-chip {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            font-size: 12px;
+            padding: 5px 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            min-height: 120px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--brand);
+        }
+
+        .step-body {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .tips {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 14px;
+            color: #7a5b1a;
+        }
+
+        .section {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            padding: 16px;
+        }
+
+        .section h2 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .quick {
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 13px;
+            background: #f8fbff;
+            border: 1px solid #dbeafe;
+        }
+
+        .quick strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #1446a0;
+        }
+
+        .cmd-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .compact-cmd-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .compact-cmd {
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--brand2);
+            background: #fcfeff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            min-height: 72px;
+        }
+
+        .compact-cmd-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #125273;
+            margin-bottom: 4px;
+        }
+
+        .compact-cmd-example {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+            word-break: break-all;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .metric {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            background: #fbfdff;
+        }
+
+        .metric .label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .metric .value {
+            margin-top: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1446a0;
+        }
+
+        .progress {
+            margin-top: 8px;
+            height: 6px;
+            background: #eaf1ff;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress > span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #1677ff, #13c2c2);
+        }
+
+        .cmd {
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--brand2);
+            background: #fcfeff;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .cmd-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #125273;
+        }
+
+        .cmd-example {
+            margin: 0;
+            padding-left: 16px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #8a96ad;
+            text-align: right;
+        }
+
+        @media (max-width: 900px) {
+            .compact-cmd-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .compact-cmd-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <h1>JJC组队系统命令菜单</h1>
+        <p>支持玩家信息维护、求职展示、队伍管理与快速组队。</p>
+        <div class="hero-stat">
+            <span class="hero-chip">支持 @机器人 指令</span>
+            <span class="hero-chip">仅展示核心命令</span>
+            <span class="hero-chip">紧凑多列布局</span>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="step-title">第一步：完善信息</div>
+            <div class="step-body">使用 <strong>@机器人 角色绑定 [角色名] [门派/心法]</strong> 或 <strong>@机器人 角色信息</strong> 完成基础信息维护。</div>
+        </div>
+        <div class="card">
+            <div class="step-title">第二步：寻找队伍</div>
+            <div class="step-body">使用 <strong>查看队伍</strong> 浏览现有队伍，记下队伍名后可直接 <strong>加入队伍</strong>。</div>
+        </div>
+        <div class="card">
+            <div class="step-title">第三步：组队管理</div>
+            <div class="step-body">可使用 <strong>创建队伍</strong>、<strong>创建33队伍</strong>、<strong>删除队友</strong>、<strong>解散队伍</strong> 完成队伍管理。</div>
+        </div>
+    </div>
+
+    <div class="tips">
+        提示：队伍数据每日凌晨 2 点自动清空，组队成功后请及时使用退出/解散等命令维护队伍状态。
+    </div>
+
+    <div class="section">
+        <h2>名剑大会核心命令</h2>
+        <div class="compact-cmd-grid">
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">帮助</div>
+                <div class="compact-cmd-example">@机器人 帮助</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">角色绑定</div>
+                <div class="compact-cmd-example">@机器人 角色绑定 角色名 心法</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">角色信息</div>
+                <div class="compact-cmd-example">@机器人 角色信息</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">角色切换</div>
+                <div class="compact-cmd-example">@机器人 角色切换</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">取消绑定</div>
+                <div class="compact-cmd-example">@机器人 取消绑定</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">创建队伍</div>
+                <div class="compact-cmd-example">@机器人 创建队伍 33 来奶</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">创建33队伍</div>
+                <div class="compact-cmd-example">@机器人 创建33队伍 队名 描述</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">查看队伍</div>
+                <div class="compact-cmd-example">@机器人 查看队伍 33</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">加入队伍</div>
+                <div class="compact-cmd-example">@机器人 加入队伍 队伍3</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">退出队伍</div>
+                <div class="compact-cmd-example">@机器人 退出队伍 名剑大会33队伍3</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">解散队伍</div>
+                <div class="compact-cmd-example">@机器人 解散队伍 名剑大会33队伍3</div>
+            </div>
+            <div class="compact-cmd">
+                <div class="compact-cmd-name">删除队友</div>
+                <div class="compact-cmd-example">@机器人 删除队友 名剑大会33队伍3 角色名</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">JJC Bot Help</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>活动列表</title>
+</head>
+<body>
+
+<h2>活动列表</h2>
+<p>当前可参与的游戏活动</p>
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+  <tr>
+    <th>序号</th>
+    <th>活动名称</th>
+    <th>活动等级</th>
+    <th>招募团长</th>
+    <th>当前人数</th>
+    <th>招募信息</th>
+    <th>创建时间</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="activity, iterStat : ${data}">
+    <td th:text="${iterStat.count}">1</td>
+    <td th:text="${activity.activity}">九老洞</td>
+    <td th:text="${activity.level}">120</td>
+    <td th:text="${activity.leader}">花开又一季</td>
+    <td th:text="${activity.number} + ' / ' + ${activity.maxNumber}">9 / 10</td>
+    <td th:text="${activity.content != null ? activity.content : '-'}">小1，T奶齐随便来++++++++++++++</td>
+    <td th:text="${activity.createTime}">2023-04-11 16:34:44</td>
+  </tr>
+  </tbody>
+</table>
+
+<div th:if="${#lists.isEmpty(data)}">
+  <p>暂无活动信息</p>
+</div>
+
+</body>
+</html>

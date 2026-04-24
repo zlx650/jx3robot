@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>队伍列表</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #f72585;
+      --text: #2b2d42;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --fighting-color: #ff0000;
+      --waiting-color: #31ff00;
+      --wujie-color: #7209b7; /* 无界主题色 */
+      --qijian-color: #f8961e; /* 旗舰主题色 */
+    }
+
+    body {
+      font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+      background-color: var(--bg);
+      padding: 30px;
+      color: var(--text);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .team-box {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--primary);
+    }
+
+    .team-box.fighting {
+      border-left-color: var(--fighting-color);
+      box-shadow: 0 4px 20px rgba(76, 201, 240, 0.15);
+    }
+
+    .team-box.wujie {
+      border-left-color: var(--wujie-color);
+    }
+
+    .team-box.qijian {
+      border-left-color: var(--qijian-color);
+    }
+
+    .team-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .team-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 15px 20px;
+      position: relative;
+    }
+
+    .team-box.wujie .team-header {
+      background: linear-gradient(135deg, var(--wujie-color), color-mix(in srgb, var(--wujie-color), black 15%));
+    }
+
+    .team-box.qijian .team-header {
+      background: linear-gradient(135deg, var(--qijian-color), color-mix(in srgb, var(--qijian-color), black 15%));
+    }
+
+    .team-title {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      gap: 8px;
+    }
+
+    .team-status {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .team-status.fighting {
+      color: var(--fighting-color);
+    }
+
+    .team-status.waiting {
+      color: var(--waiting-color);
+    }
+
+    .team-tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      margin-left: 8px;
+    }
+
+    .team-type {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      background: rgba(255,255,255,0.2);
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .team-body {
+      padding: 20px;
+      background: var(--card-bg);
+    }
+
+    .team-box.fighting .team-body {
+      background: rgba(76, 201, 240, 0.08);
+    }
+
+    .members {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .member {
+      background-color: var(--light-color);
+      border-radius: 8px;
+      padding: 5px;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+      border: 1px solid #e9ecef;
+    }
+
+    .member:hover {
+      background-color: #e9f5ff;
+      transform: scale(1.02);
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .member-detail {
+      font-size: 12px;
+      color: #6c757d;
+      line-height: 1.4;
+    }
+
+    .empty-slot {
+      color: #adb5bd;
+      font-style: italic;
+    }
+
+    .team-footer {
+      border-top: 1px solid #e9ecef;
+      padding: 15px 20px;
+      font-size: 13px;
+      background: var(--card-bg);
+    }
+
+    .note {
+      color: #6c757d;
+      margin-bottom: 8px;
+    }
+
+    .time {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    @media (max-width: 512px) {
+      body {
+        padding: 15px;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div th:if="${data == null or #lists.isEmpty(data)}">
+  <p style="text-align:center;width:100%;">暂无队伍信息</p>
+</div>
+
+<div th:unless="${#lists.isEmpty(data)}" class="container">
+  <div th:each="team : ${data}"
+       th:class="${'team-box ' + (team.teamClient == 1 ? 'wujie' : 'qijian') + ' ' + (#strings.equals(team.remark, '开打中') ? 'fighting' : '')}">
+
+    <!-- 队伍头部 -->
+    <div class="team-header"
+         th:class="${'team-header ' + (team.teamClient == 1 ? 'wujie' : 'qijian')}">
+      <div class="team-title">
+        <div class="team-status"
+             th:class="${'team-status ' + (#strings.equals(team.remark, '开打中') ? 'fighting' : 'waiting')}"></div>
+        <span th:text="${team.teamName}">队伍名称</span>
+        <span class="team-tag"
+              th:text="${#strings.equals(team.remark, '开打中') ? '开打中' : '招募中'}">状态</span>
+        <span class="team-tag"
+              th:text="${team.teamClient == 1 ? '无界' : '旗舰'}">客户端</span>
+      </div>
+      <div class="team-type"
+           th:text="${team.category == 22 ? '22' : (team.category == 33 ? '33' : '55')}">类型</div>
+    </div>
+
+    <!-- 队伍主体 -->
+    <div class="team-body">
+      <div class="members">
+        <!-- 已有成员 -->
+        <div th:each="gc : ${team.GCs}" class="member">
+          <div class="member-name" th:text="${gc.gcName}">角色名</div>
+          <div class="member-detail">
+            <span th:text="${gc['jjcRank'] != null ? gc['jjcRank'] + '竞技分' : ''}"></span><br>
+            <span th:text="${gc['gcKungfu'] != null ? gc['gcKungfu'] : ''}">心法</span>
+          </div>
+        </div>
+
+        <!-- 空位填充 -->
+        <th:block th:with="emptySlots=${team.membersMax - team.GCs.size()}">
+          <div th:if="${emptySlots > 0}"
+               th:each="i : ${#numbers.sequence(1, emptySlots)}"
+               class="member">
+            <div class="empty-slot">空位</div>
+          </div>
+        </th:block>
+      </div>
+    </div>
+
+    <!-- 队伍描述 -->
+    <div class="team-footer" th:if="${!#strings.isEmpty(team.teamDesc)}">
+      <div class="note" th:text="'备注：' + ${team.teamDesc}">备注：暂无描述</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

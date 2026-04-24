@@ -1,0 +1,8 @@
+jx3api.token=
+tuilan.ticket=
+
+# default server name in project (e.g. 唯我独尊 / 唯满侠)
+jjcbot.default.server=唯我独尊
+
+# max bound game roles per QQ user
+jjcbot.user.gamecharacter.limit=3

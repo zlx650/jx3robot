@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://生产环境服务器:3402/jx3-jjcbot?useSSL=false&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: 1111
+logging:
+  config: classpath:logback-prod.xml
+mybatis-plus:
+  type-aliases-package: cn.weirdsky.jx3.jjcbot.pojo
+  mapper-locations: classpath:/mapper/*.xml
+
+jjcbot:
+  render:
+    viewport-width: 1000
+    viewport-height: 460
+    full-page: true
+    image-format: jpeg
+    jpeg-quality: 72
+    content-timeout-ms: 5000
+    browser-headless: true
+    browser-no-sandbox: true
+    browser-disable-gpu: true
+    browser-single-process: false
+    browser-extra-args: ""

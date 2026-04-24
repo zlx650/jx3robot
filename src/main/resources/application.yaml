@@ -1,0 +1,11 @@
+server:
+  port: 8073
+
+spring:
+  application:
+    name: jx3-jjcbot
+  profiles:
+    active: dev
+sa-token:
+  token-name: mngToken
+  timeout: 604800
