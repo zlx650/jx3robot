@@ -46,7 +46,7 @@ public class MessageDispatcher {
     @Resource
     private CommandCached commandCached;
     @Resource
-    private HtmlCoverPicTools htmlCoverPicTools;
+    private TextReplyRenderer textReplyRenderer;
     @Resource
     private WordCached wordCached;
     @Resource
@@ -198,35 +198,12 @@ public class MessageDispatcher {
             return null;
         }
 
-        if (executeResult.getOutputType() == QQMessageType.image.getValue()) {
-            try {
-                QQMessage qqMessage = new QQMessage();
-                qqMessage.setType(QQMessageType.image.toString());
-                QQMessageData data = new QQMessageData();
-                data.setFile(this.htmlCoverPicTools.coverBase64(command, executeResult.getOutput()));
-                qqMessage.setData(JSONObject.parseObject(JSONObject.toJSONString(data)));
-                list.add(qqMessage);
-            } catch (Exception e) {
-                logger.error("图片渲染失败, trigger={}", command == null ? "unknown" : command.getTriggerWord(), e);
-                QQMessage qqMessage = new QQMessage();
-                qqMessage.setType(QQMessageType.text.toString());
-                QQMessageData data = new QQMessageData();
-                data.setText("图片渲染失败，请稍后重试（可等待10秒后再试）");
-                qqMessage.setData(JSONObject.parseObject(JSONObject.toJSONString(data)));
-                list.add(qqMessage);
-            }
-        } else {
-            QQMessage qqMessage = new QQMessage();
-            qqMessage.setType(QQMessageType.text.toString());
-            QQMessageData data = new QQMessageData();
-            String output = executeResult.getOutput();
-            if (StrUtil.isBlank(output)) {
-                output = "命令执行失败，请检查参数或稍后重试";
-            }
-            data.setText(output);
-            qqMessage.setData(JSONObject.parseObject(JSONObject.toJSONString(data)));
-            list.add(qqMessage);
-        }
+        QQMessage qqMessage = new QQMessage();
+        qqMessage.setType(QQMessageType.text.toString());
+        QQMessageData textData = new QQMessageData();
+        textData.setText(textReplyRenderer.render(command, executeResult));
+        qqMessage.setData(JSONObject.parseObject(JSONObject.toJSONString(textData)));
+        list.add(qqMessage);
 
         if (executeResult.isHaveCQ()) {
             List<CQ> cqs = executeResult.getCq();

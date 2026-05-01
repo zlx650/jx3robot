@@ -63,7 +63,7 @@ public class Command implements Serializable {
     private String examples;
 
     /**
-     * 返回结果：1-文本、2-图片
+     * 返回结果：当前统一文本回复，历史值2兼容保留
      */
     private int outputType;
 

@@ -21,7 +21,7 @@ public class ExecuteResult {
     private String msg;
     /* 触发符 */
     private String trigger;
-    /* 输出形式：1-文字、2-图片 */
+    /* 输出形式：当前统一文字回复，历史值2也按文字处理 */
     private int outputType;
     /* 输出内容 */
     private String output;
